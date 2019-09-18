@@ -1,5 +1,7 @@
 Benchee offers you the `parallel` key to execute each benchmarking job in parallel. E.g. with `parallel: 4` each defined benchmarking function will be spawned and executed in 4 tasks and then benchee waits until all 4 of those finish and it then goes on to benchmark the next function.
 
+Benchee will treat the results of a parallel benchmark basically as if it was done sequentially, so the reported results will not account for the fact that they were obtained in parallel. The results will show what the average time to call a function was across all processes. So, if there was no slow down due to parallel execution (but there is, see next execution) executing with `parallel: 4, time: 5` is more or less the same as executing with `parallel: 1, time: 20`.
+
 While this is great it also carries certain risks.
 
 ## Run time impact when running in parallel
