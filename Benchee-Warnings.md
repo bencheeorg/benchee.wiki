@@ -6,6 +6,8 @@ When this happens Benchee won't measure individual runs but rather run it a coup
 
 Especially memory measurements may be way off due to the overhead introduced be repeating the function call etc.
 
+**When running with hooks it is even worse as we have to now measure the hooks as part of the function invocation**
+
 To remedy the situation, if possible, increase the input size so that an individual run takes more time and the warning disappears.
 
 Also please note that this isn't a limitation specific to Benchee - all benchmarking tools are affected by it as far as I know and if someone comes up with a counter measure then I'm eager to implement it myself :)
